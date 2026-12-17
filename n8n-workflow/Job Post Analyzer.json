@@ -1,0 +1,96 @@
+{
+  "name": "Job Post Analyzer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "analyze-job",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "011f579e-c56f-43c1-9c1b-58c075a53bcd",
+      "name": "Webhook",
+      "webhookId": "67267e5a-c4ce-48d6-b82d-d6b157a23033"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        800,
+        0
+      ],
+      "id": "2e3e2bcb-8811-47aa-b577-0f3bc2fb1f59",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/analyze",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job_text",
+              "value": "={{ $json.body.job_text }}"
+            },
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0e40e9bb-e69d-4bda-a4eb-6fca70e652e9",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e3fbabf8-ecc4-47fd-8074-59c982cef863",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9df0c0c37aefb34b591255fb17947634bbb86f302e9afb69f5a621de0a74e5dd"
+  },
+  "id": "J7389YkUlMj5iNNu",
+  "tags": []
+}
